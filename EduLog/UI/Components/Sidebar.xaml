@@ -1,0 +1,18 @@
+<UserControl x:Class="EduLog.UI.Components.Sidebar"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="240">
+ <Border Background="{StaticResource CardBackground}" BorderBrush="{StaticResource BorderColor}" 
+    BorderThickness="0,0,1,0">
+   <StackPanel>
+            <!-- Logo Section -->
+      <Border Background="{StaticResource AccentOrange}" Padding="20" Margin="0,0,0,20">
+         <TextBlock Text="EduLog" FontSize="24" FontWeight="Bold" 
+     Foreground="{StaticResource DarkBackground}"/>
+  </Border>
+
+       <!-- Navigation Buttons Container -->
+     <StackPanel x:Name="NavigationButtons" Margin="10,0"/>
+        </StackPanel>
+    </Border>
+</UserControl>

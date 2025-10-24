@@ -1,0 +1,89 @@
+<Window x:Class="EduLog.UI.Login.LoginPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="EduLog - Login" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource DarkBackground}"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.ColumnDefinitions>
+  <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="1.2*"/>
+     </Grid.ColumnDefinitions>
+
+        <!-- Left Side - Branding -->
+        <Border Grid.Column="0" Background="{StaticResource AccentOrange}" Padding="40">
+            <StackPanel VerticalAlignment="Center">
+         <TextBlock Text="EduLog" FontSize="48" FontWeight="Bold" 
+           Foreground="{StaticResource DarkBackground}" Margin="0,0,0,20"/>
+                <TextBlock Text="Student Performance &amp; Attendance Tracker" 
+        FontSize="16" Foreground="{StaticResource DarkBackground}" 
+         TextWrapping="Wrap" Opacity="0.9"/>
+      <Rectangle Height="3" Fill="{StaticResource DarkBackground}" 
+   Margin="0,30,0,30" Opacity="0.3"/>
+            <TextBlock Text="?? Track Attendance" FontSize="14" 
+  Foreground="{StaticResource DarkBackground}" Margin="0,0,0,10"/>
+    <TextBlock Text="?? Monitor Grades" FontSize="14" 
+             Foreground="{StaticResource DarkBackground}" Margin="0,0,0,10"/>
+     <TextBlock Text="?? Performance Analytics" FontSize="14" 
+ Foreground="{StaticResource DarkBackground}"/>
+   </StackPanel>
+    </Border>
+
+        <!-- Right Side - Login Form -->
+        <Border Grid.Column="1" Background="{StaticResource CardBackground}" 
+          Margin="20" CornerRadius="12" Padding="50">
+    <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Welcome Back!" FontSize="32" FontWeight="Bold" 
+         Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10"/>
+                <TextBlock Text="Sign in to continue" FontSize="14" 
+          Foreground="{StaticResource TextSecondary}" Margin="0,0,0,40"/>
+
+    <!-- Username/Email -->
+ <TextBlock Text="Username or Email" FontSize="13" 
+      Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
+<TextBox x:Name="txtUsername" Style="{StaticResource ModernTextBox}" 
+          Margin="0,0,0,20" Height="45"/>
+
+             <!-- Password -->
+         <TextBlock Text="Password" FontSize="13" 
+    Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
+      <Grid Margin="0,0,0,20">
+  <PasswordBox x:Name="txtPassword" Style="{StaticResource ModernPasswordBox}" 
+     Height="45"/>
+           <TextBox x:Name="txtPasswordVisible" Style="{StaticResource ModernTextBox}" 
+          Height="45" Visibility="Collapsed"/>
+           <Button x:Name="btnTogglePassword" Content="??" 
+   Width="40" Height="40" 
+    HorizontalAlignment="Right" VerticalAlignment="Center"
+     Background="Transparent" BorderThickness="0"
+ Foreground="{StaticResource TextSecondary}"
+      FontSize="16" Cursor="Hand"
+         Click="btnTogglePassword_Click"/>
+        </Grid>
+
+        <!-- Role Selection -->
+           <TextBlock Text="Login As" FontSize="13" 
+  Foreground="{StaticResource TextSecondary}" Margin="0,0,0,8"/>
+           <ComboBox x:Name="cmbRole" Style="{StaticResource ModernComboBox}" 
+               Height="45" Margin="0,0,0,30" SelectedIndex="0">
+     <ComboBoxItem Content="Student"/>
+          <ComboBoxItem Content="Teacher"/>
+              </ComboBox>
+
+           <!-- Error Message -->
+       <TextBlock x:Name="txtError" Foreground="#FF4444" FontSize="12" 
+           Margin="0,0,0,10" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+      <!-- Login Button -->
+  <Button x:Name="btnLogin" Content="Login" 
+            Style="{StaticResource ModernButton}" 
+  Height="50" FontSize="16" Click="btnLogin_Click"/>
+
+    <TextBlock Text="&#169; 2025 EduLog. All rights reserved." 
+  FontSize="11" Foreground="{StaticResource TextSecondary}" 
+    HorizontalAlignment="Center" Margin="0,30,0,0"/>
+ </StackPanel>
+        </Border>
+    </Grid>
+</Window>

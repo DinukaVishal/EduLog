@@ -1,0 +1,94 @@
+<Page x:Class="EduLog.UI.Pages.Student.MyAttendancePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource DarkBackground}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+ <RowDefinition Height="Auto"/>
+       <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+      <TextBlock Grid.Row="0" Text="My Attendance Record" FontSize="24" FontWeight="Bold" 
+      Foreground="{StaticResource TextPrimary}" Margin="0,0,0,20"/>
+
+        <!-- Summary Stats -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+  <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="*"/>
+       </Grid.ColumnDefinitions>
+
+<!-- Total Days -->
+            <Border Grid.Column="0" Background="{StaticResource CardBackground}" 
+             CornerRadius="12" Padding="15" Margin="0,0,10,0">
+                <StackPanel>
+   <TextBlock Text="??" FontSize="24" Margin="0,0,0,5"/>
+     <TextBlock x:Name="txtTotalDays" Text="0" FontSize="24" FontWeight="Bold" 
+         Foreground="{StaticResource TextPrimary}"/>
+       <TextBlock Text="Total Days" FontSize="12" 
+   Foreground="{StaticResource TextSecondary}"/>
+    </StackPanel>
+            </Border>
+
+   <!-- Present -->
+            <Border Grid.Column="1" Background="{StaticResource CardBackground}" 
+         CornerRadius="12" Padding="15" Margin="0,0,10,0">
+          <StackPanel>
+    <TextBlock Text="?" FontSize="24" Margin="0,0,0,5"/>
+  <TextBlock x:Name="txtPresent" Text="0" FontSize="24" FontWeight="Bold" 
+           Foreground="#4CAF50"/>
+         <TextBlock Text="Present" FontSize="12" 
+           Foreground="{StaticResource TextSecondary}"/>
+           </StackPanel>
+            </Border>
+
+          <!-- Absent -->
+     <Border Grid.Column="2" Background="{StaticResource CardBackground}" 
+      CornerRadius="12" Padding="15" Margin="0,0,10,0">
+    <StackPanel>
+ <TextBlock Text="?" FontSize="24" Margin="0,0,0,5"/>
+          <TextBlock x:Name="txtAbsent" Text="0" FontSize="24" FontWeight="Bold" 
+         Foreground="#FF4444"/>
+            <TextBlock Text="Absent" FontSize="12" 
+     Foreground="{StaticResource TextSecondary}"/>
+           </StackPanel>
+        </Border>
+
+ <!-- Attendance Rate -->
+            <Border Grid.Column="3" Background="{StaticResource CardBackground}" 
+             CornerRadius="12" Padding="15">
+     <StackPanel>
+   <TextBlock Text="??" FontSize="24" Margin="0,0,0,5"/>
+<TextBlock x:Name="txtAttendanceRate" Text="0%" FontSize="24" FontWeight="Bold" 
+            Foreground="{StaticResource AccentOrange}"/>
+             <TextBlock Text="Rate" FontSize="12" 
+           Foreground="{StaticResource TextSecondary}"/>
+     </StackPanel>
+            </Border>
+      </Grid>
+
+      <!-- Attendance List -->
+        <Border Grid.Row="2" Background="{StaticResource CardBackground}" 
+       CornerRadius="12" Padding="20">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <DataGrid x:Name="dgAttendance" AutoGenerateColumns="False" 
+           Background="Transparent" BorderThickness="0"
+            RowBackground="{StaticResource CardBackground}"
+             AlternatingRowBackground="{StaticResource DarkBackground}"
+  Foreground="{StaticResource TextPrimary}"
+           GridLinesVisibility="None" HeadersVisibility="Column"
+          CanUserAddRows="False" IsReadOnly="True">
+    <DataGrid.Columns>
+       <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=d}" Width="150"/>
+   <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120"/>
+  <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+      </ScrollViewer>
+     </Border>
+    </Grid>
+</Page>

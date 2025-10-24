@@ -1,0 +1,41 @@
+<Page x:Class="EduLog.UI.Pages.Teacher.AttendancePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Background="{StaticResource DarkBackground}">
+ <Grid Margin="20">
+  <Grid.RowDefinitions>
+ <RowDefinition Height="Auto"/>
+       <RowDefinition Height="*"/>
+  </Grid.RowDefinitions>
+
+        <!-- Header -->
+ <StackPanel Grid.Row="0" Margin="0,0,0,20">
+  <TextBlock Text="Attendance Management" FontSize="24" FontWeight="Bold" 
+ Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10"/>
+ <Button Content="+ Mark Attendance" Style="{StaticResource ModernButton}" 
+         HorizontalAlignment="Left" Padding="20,10"/>
+        </StackPanel>
+
+        <!-- Attendance List -->
+        <Border Grid.Row="1" Background="{StaticResource CardBackground}" 
+     CornerRadius="12" Padding="20">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+       <DataGrid x:Name="dgAttendance" AutoGenerateColumns="False" 
+     Background="Transparent" BorderThickness="0"
+           RowBackground="{StaticResource CardBackground}"
+AlternatingRowBackground="{StaticResource DarkBackground}"
+   Foreground="{StaticResource TextPrimary}"
+     GridLinesVisibility="None" HeadersVisibility="Column"
+     CanUserAddRows="False" IsReadOnly="True">
+         <DataGrid.Columns>
+         <DataGridTextColumn Header="Student" Binding="{Binding StudentName}" Width="*"/>
+  <DataGridTextColumn Header="Student Code" Binding="{Binding StudentCode}" Width="120"/>
+     <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=d}" Width="120"/>
+    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+ <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+      </DataGrid.Columns>
+       </DataGrid>
+  </ScrollViewer>
+   </Border>
+ </Grid>
+</Page>
