@@ -5,6 +5,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using WpfColor = System.Windows.Media.Color;
+using WpfColorConverter = System.Windows.Media.ColorConverter;
 
 namespace EduLog.UI.Pages.Student
 {
@@ -24,8 +26,8 @@ namespace EduLog.UI.Pages.Student
 
     int studentId = SessionManager.CurrentStudentId.Value;
 
-        // Load attendance performance
-       var attendance = StudentController.GetStudentAttendance(studentId);
+  // Load attendance performance
+  var attendance = StudentController.GetStudentAttendance(studentId);
      if (attendance.Any())
     {
     int presentCount = attendance.Count(a => a.Status == "Present");
@@ -36,7 +38,7 @@ namespace EduLog.UI.Pages.Student
    // Load academic performance
         var grades = StudentController.GetStudentGrades(studentId);
        if (grades.Any())
-         {
+  {
       double avgPercentage = grades.Average(g => g.Percentage);
      txtAcademicPerf.Text = $"{avgPercentage:F1}%";
 
@@ -44,9 +46,9 @@ namespace EduLog.UI.Pages.Student
    LoadSubjectPerformance(grades);
   }
    }
-            catch (Exception ex)
+   catch (Exception ex)
    {
-     Console.WriteLine($"Error loading performance: {ex.Message}");
+ Console.WriteLine($"Error loading performance: {ex.Message}");
          }
  }
 
@@ -57,7 +59,7 @@ namespace EduLog.UI.Pages.Student
  var subjectGroups = grades.GroupBy(g => g.Subject);
 
   foreach (var group in subjectGroups)
-        {
+   {
     var avgGrade = group.Average(g => g.Percentage);
 var maxGrade = group.Max(g => g.Percentage);
 var minGrade = group.Min(g => g.Percentage);
@@ -70,9 +72,9 @@ var subjectPanel = new StackPanel { Margin = new Thickness(0, 0, 0, 15) };
       Text = group.Key,
    FontSize = 16,
      FontWeight = FontWeights.SemiBold,
- Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")),
+ Foreground = new SolidColorBrush((WpfColor)WpfColorConverter.ConvertFromString("#FFFFFF")),
  Margin = new Thickness(0, 0, 0, 8)
-            };
+   };
   subjectPanel.Children.Add(nameBlock);
 
             // Stats grid
@@ -98,7 +100,7 @@ var subjectPanel = new StackPanel { Margin = new Thickness(0, 0, 0, 15) };
  {
       var border = new Border
  {
-   Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1e1e1e")),
+   Background = new SolidColorBrush((WpfColor)WpfColorConverter.ConvertFromString("#1e1e1e")),
    CornerRadius = new CornerRadius(6),
 Padding = new Thickness(10),
   Margin = new Thickness(column < 2 ? 0 : 0, 0, column < 2 ? 5 : 0, 0)
@@ -111,20 +113,20 @@ Padding = new Thickness(10),
    Text = value,
         FontSize = 18,
  FontWeight = FontWeights.Bold,
- Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F9B233"))
+ Foreground = new SolidColorBrush((WpfColor)WpfColorConverter.ConvertFromString("#F9B233"))
    };
             var labelBlock = new TextBlock
     {
 Text = label,
     FontSize = 11,
-   Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B0B0B0"))
+   Foreground = new SolidColorBrush((WpfColor)WpfColorConverter.ConvertFromString("#B0B0B0"))
    };
 
-    stack.Children.Add(valueBlock);
+  stack.Children.Add(valueBlock);
    stack.Children.Add(labelBlock);
    border.Child = stack;
 
       return border;
-        }
+     }
     }
 }

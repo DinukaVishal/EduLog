@@ -8,9 +8,12 @@
         <SolidColorBrush x:Key="DarkBackground" Color="#1e1e1e"/>
         <SolidColorBrush x:Key="CardBackground" Color="#2d2d30"/>
         <SolidColorBrush x:Key="AccentOrange" Color="#F9B233"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#F9B233"/>
         <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="TextSecondary" Color="#B0B0B0"/>
         <SolidColorBrush x:Key="BorderColor" Color="#3f3f46"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#3f3f46"/>
+        <SolidColorBrush x:Key="InputBackground" Color="#2d2d30"/>
         <SolidColorBrush x:Key="HoverColor" Color="#3e3e42"/>
         
         <!-- Global Button Style -->
@@ -84,7 +87,7 @@
             </Setter>
         </Style>
 
-        <!-- Modern ComboBox Style -->
+     <!-- Modern ComboBox Style -->
   <Style x:Key="ModernComboBox" TargetType="ComboBox">
             <Setter Property="Background" Value="{StaticResource CardBackground}"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>

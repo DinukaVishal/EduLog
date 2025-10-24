@@ -130,5 +130,13 @@ try
    }
         return null;
         }
+
+     /// <summary>
+    /// Get student by ID (alias for GetStudentInfo for consistency)
+        /// </summary>
+        public static Student? GetStudentById(int studentId)
+  {
+    return GetStudentInfo(studentId);
+}
     }
 }
