@@ -14,35 +14,42 @@
      <Grid.RowDefinitions>
   <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
-         </Grid.RowDefinitions>
+      </Grid.RowDefinitions>
 
      <!-- Section Header -->
          <Border Grid.Row="0" Background="{StaticResource CardBackground}" 
-     CornerRadius="12,12,0,0" Padding="20,15">
+     CornerRadius="12,12,0,0" Padding="20,15,25,15">
  <Grid>
-     <StackPanel Orientation="Horizontal">
-             <materialDesign:PackIcon Kind="BookEducation" Width="24" Height="24" 
+          <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="120"/>
+ </Grid.ColumnDefinitions>
+         
+   <StackPanel Grid.Column="0" Orientation="Horizontal">
+  <materialDesign:PackIcon Kind="BookEducation" Width="24" Height="24" 
         Foreground="{StaticResource AccentOrange}" 
       VerticalAlignment="Center" Margin="0,0,10,0"/>
-            <TextBlock Text="Enrolled Courses" FontSize="20" FontWeight="SemiBold" 
-      Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+   <TextBlock Text="Enrolled Courses" FontSize="20" FontWeight="SemiBold" 
+  Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
  <TextBlock x:Name="txtEnrolledCount" Text="(0)" FontSize="16" 
-            Foreground="{StaticResource TextSecondary}" 
-            VerticalAlignment="Center" Margin="8,0,0,0"/>
-        </StackPanel>
-      <Button x:Name="btnRefresh" 
+ Foreground="{StaticResource TextSecondary}" 
+      VerticalAlignment="Center" Margin="8,0,0,0"/>
+   </StackPanel>
+      
+  <Button x:Name="btnRefresh" 
+    Grid.Column="1"
    Style="{StaticResource ModernButton}"
-    Width="100" Height="35"
-HorizontalAlignment="Right"
+MinWidth="100" Height="35"
+    HorizontalAlignment="Right"
      Click="btnRefresh_Click">
-            <StackPanel Orientation="Horizontal">
+   <StackPanel Orientation="Horizontal">
    <materialDesign:PackIcon Kind="Refresh" Width="18" Height="18" 
   Margin="0,0,5,0" VerticalAlignment="Center"/>
-          <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+  <TextBlock Text="Refresh" VerticalAlignment="Center"/>
  </StackPanel>
-          </Button>
-      </Grid>
-        </Border>
+      </Button>
+  </Grid>
+      </Border>
 
  <!-- Enrolled Courses DataGrid -->
          <Border Grid.Row="1" Background="{StaticResource CardBackground}" 

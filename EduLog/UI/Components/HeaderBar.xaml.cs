@@ -1,9 +1,9 @@
 using EduLog.Security;
 using EduLog.UI.Login;
+using EduLog.UI.Dialogs;
 using System;
 using System.Windows;
 using WpfUserControl = System.Windows.Controls.UserControl;
-using WpfMessageBox = System.Windows.MessageBox;
 
 namespace EduLog.UI.Components
 {
@@ -18,10 +18,10 @@ namespace EduLog.UI.Components
     }
 
      private void LoadUserInfo()
-    {
+  {
   if (SessionManager.IsLoggedIn)
             {
-         txtUsername.Text = SessionManager.GetUserCode() ?? "User";  // Show code instead of username
+       txtUsername.Text = SessionManager.GetUserCode() ?? "User";  // Show code instead of username
   txtRole.Text = SessionManager.GetRole();
      }
         }
@@ -33,15 +33,15 @@ namespace EduLog.UI.Components
 
    private void btnLogout_Click(object sender, RoutedEventArgs e)
  {
-var result = WpfMessageBox.Show("Are you sure you want to logout?", 
-  "Confirm Logout", 
-   MessageBoxButton.YesNo, 
- MessageBoxImage.Question);
-
-  if (result == MessageBoxResult.Yes)
-  {
+     var dialog = new LogoutDialog
+          {
+    Owner = Window.GetWindow(this)
+          };
+    
+    if (dialog.ShowDialog() == true)
+   {
    LogoutRequested?.Invoke(this, EventArgs.Empty);
 }
-   }
+ }
     }
 }
