@@ -10,33 +10,33 @@ namespace EduLog.UI.Dashboards
 {
         public TeacherDashboard()
   {
-        InitializeComponent();
+   InitializeComponent();
       SetupNavigation();
       LoadHomePage();
 
       headerBar.LogoutRequested += (s, e) => HandleLogout();
  }
 
-        private void SetupNavigation()
+  private void SetupNavigation()
   {
-  sidebar.AddNavigationButton("??", "Dashboard", "Home");
-            sidebar.AddNavigationButton("??", "Attendance", "Attendance");
-  sidebar.AddNavigationButton("??", "Grades", "Grades");
-   sidebar.AddNavigationButton("??", "Reports", "Reports");
-     sidebar.AddNavigationButton("??", "Settings", "Settings");
+  sidebar.AddNavigationButton("Home", "Dashboard", "Home");
+  sidebar.AddNavigationButton("ClipboardCheck", "Attendance", "Attendance");
+  sidebar.AddNavigationButton("Certificate", "Grades", "Grades");
+   sidebar.AddNavigationButton("ChartBar", "Reports", "Reports");
+  sidebar.AddNavigationButton("Cog", "Settings", "Settings");
 
   sidebar.NavigationRequested += Sidebar_NavigationRequested;
 }
 
-        private void Sidebar_NavigationRequested(object? sender, string page)
+    private void Sidebar_NavigationRequested(object? sender, string page)
    {
        switch (page)
      {
-     case "Home":
-        LoadHomePage();
+ case "Home":
+    LoadHomePage();
    break;
       case "Attendance":
-    contentFrame.Navigate(new AttendancePage());
+ contentFrame.Navigate(new AttendancePage());
   headerBar.SetPageTitle("Attendance Management");
    break;
   case "Grades":
@@ -45,28 +45,28 @@ namespace EduLog.UI.Dashboards
       break;
  case "Reports":
 contentFrame.Navigate(new ReportsPage());
-        headerBar.SetPageTitle("Reports & Analytics");
+  headerBar.SetPageTitle("Reports & Analytics");
        break;
 case "Settings":
-         contentFrame.Navigate(new SettingsPage());
+    contentFrame.Navigate(new SettingsPage());
   headerBar.SetPageTitle("Settings");
-       break;
+    break;
       }
-        }
+   }
 
  private void LoadHomePage()
-        {
-            contentFrame.Navigate(new TeacherHomePage());
+  {
+          contentFrame.Navigate(new TeacherHomePage());
        headerBar.SetPageTitle("Dashboard");
 sidebar.SetActivePage("Home");
-        }
+    }
 
  private void HandleLogout()
  {
-            SessionManager.Logout();
+SessionManager.Logout();
         var loginPage = new LoginPage();
  loginPage.Show();
-            this.Close();
-        }
+   this.Close();
+      }
     }
 }

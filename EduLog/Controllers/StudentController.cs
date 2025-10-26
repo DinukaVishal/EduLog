@@ -8,117 +8,137 @@ namespace EduLog.Controllers
 {
     public class StudentController
     {
-        public static List<Attendance> GetStudentAttendance(int studentId)
+    public static List<Attendance> GetStudentAttendance(string studentCode)
         {
        var attendanceList = new List<Attendance>();
-          try
-            {
-            using (var connection = DbConnection.GetConnection())
-                {
+       try
+    {
+     using (var connection = DbConnection.GetConnection())
+  {
          connection.Open();
-            string query = @"SELECT id, student_id, date, status, notes, created_at 
-    FROM attendance 
-          WHERE student_id = @studentId 
-       ORDER BY date DESC";
+         
+         // Only get attendance for courses the student is ENROLLED in
+     string query = @"SELECT a.id, a.student_code, a.course_code, a.is_present, a.attendance_date,
+     c.course_name
+   FROM attendance a
+   JOIN courses c ON a.course_code = c.course_code COLLATE utf8mb4_general_ci
+            INNER JOIN enrollments e ON a.course_code = e.course_code COLLATE utf8mb4_general_ci
+        AND a.student_code = e.student_code COLLATE utf8mb4_general_ci
+          WHERE a.student_code = @studentCode COLLATE utf8mb4_general_ci
+            AND e.status = 'active'
+       ORDER BY a.attendance_date DESC";
 
           using (var cmd = new MySqlCommand(query, connection))
-    {
-             cmd.Parameters.AddWithValue("@studentId", studentId);
+  {
+   cmd.Parameters.AddWithValue("@studentCode", studentCode);
       using (var reader = cmd.ExecuteReader())
-        {
-          while (reader.Read())
+    {
+  while (reader.Read())
   {
           attendanceList.Add(new Attendance
  {
    Id = reader.GetInt32("id"),
-      StudentId = reader.GetInt32("student_id"),
-       Date = reader.GetDateTime("date"),
-          Status = reader.GetString("status"),
-           Notes = reader.IsDBNull(reader.GetOrdinal("notes")) ? null : reader.GetString("notes"),
-        CreatedAt = reader.GetDateTime("created_at")
+StudentCode = reader.GetString("student_code"),
+        CourseCode = reader.GetString("course_code"),
+     CourseName = reader.GetString("course_name"),
+       IsPresent = reader.GetBoolean("is_present"),
+        AttendanceDate = reader.GetDateTime("attendance_date")
       });
-        }
+   }
         }
      }
          }
  }
-         catch (Exception ex)
-            {
-       Console.WriteLine($"Error: {ex.Message}");
+     catch (Exception ex)
+    {
+  Console.WriteLine($"Error getting student attendance: {ex.Message}");
+       Console.WriteLine($"Stack trace: {ex.StackTrace}");
    }
-          return attendanceList;
-        }
+     return attendanceList;
+     }
 
-        public static List<Grade> GetStudentGrades(int studentId)
-        {
-        var gradesList = new List<Grade>();
-        try
+     public static List<Grade> GetStudentGrades(string studentCode)
+ {
+ var gradesList = new List<Grade>();
+    try
    {
-              using (var connection = DbConnection.GetConnection())
-   {
-             connection.Open();
-          string query = @"SELECT id, student_id, subject, grade, max_grade, exam_type, date, created_at 
-               FROM grades 
-    WHERE student_id = @studentId 
-              ORDER BY date DESC";
+      using (var connection = DbConnection.GetConnection())
+ {
+    connection.Open();
+    
+    // Only get grades for courses the student is ENROLLED in
+   string query = @"SELECT g.id, g.student_code, g.course_code, g.teacher_code, 
+      g.grade, g.marks,
+          c.course_name,
+       CONCAT(t.first_name, ' ', t.last_name) as teacher_name
+     FROM grades g
+      JOIN courses c ON g.course_code = c.course_code COLLATE utf8mb4_general_ci
+      JOIN teachers t ON g.teacher_code = t.teacher_code COLLATE utf8mb4_general_ci
+          INNER JOIN enrollments e ON g.course_code = e.course_code COLLATE utf8mb4_general_ci
+         AND g.student_code = e.student_code COLLATE utf8mb4_general_ci
+ WHERE g.student_code = @studentCode COLLATE utf8mb4_general_ci
+    AND e.status = 'active'
+     ORDER BY g.created_at DESC";
 
      using (var cmd = new MySqlCommand(query, connection))
-      {
-            cmd.Parameters.AddWithValue("@studentId", studentId);
+  {
+  cmd.Parameters.AddWithValue("@studentCode", studentCode);
      using (var reader = cmd.ExecuteReader())
-            {
+  {
         while (reader.Read())
            {
  gradesList.Add(new Grade
-              {
-           Id = reader.GetInt32("id"),
- StudentId = reader.GetInt32("student_id"),
-           Subject = reader.GetString("subject"),
-        GradeValue = reader.GetDecimal("grade"),
-           MaxGrade = reader.GetDecimal("max_grade"),
-ExamType = reader.IsDBNull(reader.GetOrdinal("exam_type")) ? null : reader.GetString("exam_type"),
-   Date = reader.GetDateTime("date"),
-            CreatedAt = reader.GetDateTime("created_at")
-     });
-                }
-           }
-    }
-                }
+    {
+    Id = reader.GetInt32("id"),
+  StudentCode = reader.GetString("student_code"),
+      CourseCode = reader.GetString("course_code"),
+          TeacherCode = reader.GetString("teacher_code"),
+GradeValue = reader.IsDBNull(reader.GetOrdinal("grade")) ? null : reader.GetString("grade"),
+      Marks = reader.IsDBNull(reader.GetOrdinal("marks")) ? null : (decimal?)reader.GetDecimal("marks"),
+      CourseName = reader.GetString("course_name"),
+   TeacherName = reader.GetString("teacher_name")
+  });
  }
-    catch (Exception ex)
-     {
-                Console.WriteLine($"Error: {ex.Message}");
        }
-            return gradesList;
+    }
+ }
+ }
+  catch (Exception ex)
+     {
+           Console.WriteLine($"Error getting student grades: {ex.Message}");
+           Console.WriteLine($"Stack trace: {ex.StackTrace}");
+       }
+     return gradesList;
  }
 
-        public static Student? GetStudentInfo(int studentId)
-        {
+        public static Student? GetStudentInfo(string studentCode)
+  {
 try
       {
          using (var connection = DbConnection.GetConnection())
    {
      connection.Open();
-   string query = @"SELECT id, user_id, first_name, last_name, student_code, class 
-             FROM students 
-             WHERE id = @studentId";
+   string query = @"SELECT student_code, password, first_name, last_name, gender, address, phone 
+      FROM students 
+          WHERE student_code = @studentCode";
 
-          using (var cmd = new MySqlCommand(query, connection))
-              {
-        cmd.Parameters.AddWithValue("@studentId", studentId);
-                using (var reader = cmd.ExecuteReader())
+      using (var cmd = new MySqlCommand(query, connection))
+{
+    cmd.Parameters.AddWithValue("@studentCode", studentCode);
+    using (var reader = cmd.ExecuteReader())
        {
        if (reader.Read())
        {
         return new Student
            {
-        Id = reader.GetInt32("id"),
-   UserId = reader.GetInt32("user_id"),
+     StudentCode = reader.GetString("student_code"),
+ Password = reader.GetString("password"),
          FirstName = reader.GetString("first_name"),
    LastName = reader.GetString("last_name"),
-            StudentCode = reader.GetString("student_code"),
-   Class = reader.IsDBNull(reader.GetOrdinal("class")) ? null : reader.GetString("class")
-         };
+   Gender = reader.GetString("gender"),
+   Address = reader.IsDBNull(reader.GetOrdinal("address")) ? null : reader.GetString("address"),
+Phone = reader.IsDBNull(reader.GetOrdinal("phone")) ? null : reader.GetString("phone")
+ };
  }
    }
   }
@@ -126,9 +146,9 @@ try
     }
           catch (Exception ex)
             {
-              Console.WriteLine($"Error: {ex.Message}");
+     Console.WriteLine($"Error: {ex.Message}");
    }
         return null;
-        }
+      }
     }
 }

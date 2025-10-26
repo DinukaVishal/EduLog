@@ -1,14 +1,19 @@
+using System;
+
 namespace EduLog.Models
 {
     public class Student
     {
-  public int Id { get; set; }
-        public int UserId { get; set; }
-     public string FirstName { get; set; } = string.Empty;
+        public string StudentCode { get; set; } = string.Empty;  // Primary key
+        public string Password { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
-      public string StudentCode { get; set; } = string.Empty;
-        public string? Class { get; set; }
+        public string Gender { get; set; } = string.Empty;
+        public string? Address { get; set; }
+        public string? Phone { get; set; }
+        public DateTime? CreatedAt { get; set; }
 
-     public string FullName => $"{FirstName} {LastName}";
+        // Computed property for full name
+        public string FullName => $"{FirstName} {LastName}";
     }
 }

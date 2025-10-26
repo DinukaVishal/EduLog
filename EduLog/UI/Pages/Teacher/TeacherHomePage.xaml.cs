@@ -1,47 +1,101 @@
 using EduLog.Controllers;
 using System;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace EduLog.UI.Pages.Teacher
 {
     public partial class TeacherHomePage : Page
     {
- public TeacherHomePage()
+        public TeacherHomePage()
         {
-InitializeComponent();
-    LoadDashboardData();
+            InitializeComponent();
+            LoadTeacherData();
         }
 
-private void LoadDashboardData()
+        private void LoadTeacherData()
         {
-  try
-     {
-   var students = TeacherController.GetAllStudents();
-var attendance = TeacherController.GetAllAttendance();
-  var grades = TeacherController.GetAllGrades();
+            try
+            {
+                var attendance = TeacherController.GetAllAttendance();
+                txtTotalStudents.Text = attendance.Select(a => a.StudentCode).Distinct().Count().ToString();
 
-     // Total students
-    txtTotalStudents.Text = students.Count.ToString();
+                var today = DateTime.Today;
+                var todayAttendance = attendance.Where(a => a.AttendanceDate.Date == today).ToList();
+                txtTodayPresent.Text = todayAttendance.Count(a => a.IsPresent).ToString();
+                txtTodayAbsent.Text = todayAttendance.Count(a => !a.IsPresent).ToString();
 
-    // Today's attendance
-       var today = DateTime.Today;
-    var todayAttendance = attendance.Where(a => a.Date.Date == today).ToList();
-   txtPresentToday.Text = todayAttendance.Count(a => a.Status == "Present").ToString();
-         txtAbsentToday.Text = todayAttendance.Count(a => a.Status == "Absent").ToString();
-
-   // Average grade
-     if (grades.Any())
-    {
-     var avgPercentage = grades.Average(g => g.Percentage);
-    txtAvgGrade.Text = $"{avgPercentage:F1}%";
- }
+                var grades = TeacherController.GetAllGrades();
+                if (grades.Any())
+                {
+                    var gradesWithMarks = grades.Where(g => g.Marks.HasValue);
+                    if (gradesWithMarks.Any())
+                    {
+                        decimal avgMarks = gradesWithMarks.Average(g => g.Marks!.Value);
+                        txtAvgGrade.Text = $"{avgMarks:F1}";
+                    }
+                    else
+                    {
+                        txtAvgGrade.Text = "N/A";
+                    }
+                }
             }
-    catch (Exception ex)
-  {
-      txtTotalStudents.Text = "Error";
-    Console.WriteLine($"Error loading dashboard: {ex.Message}");
-       }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading teacher data: {ex.Message}");
+            }
+        }
+
+        private void btnMarkAttendance_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Navigate to Attendance page
+                var dashboard = Window.GetWindow(this) as UI.Dashboards.TeacherDashboard;
+                if (dashboard != null)
+                {
+                    dashboard.contentFrame.Navigate(new AttendancePage());
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error navigating to Attendance page: {ex.Message}");
+            }
+        }
+
+        private void btnAddGrade_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Navigate to Grades page
+                var dashboard = Window.GetWindow(this) as UI.Dashboards.TeacherDashboard;
+                if (dashboard != null)
+                {
+                    dashboard.contentFrame.Navigate(new GradesPage());
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error navigating to Grades page: {ex.Message}");
+            }
+        }
+
+        private void btnViewReports_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Navigate to Reports page
+                var dashboard = Window.GetWindow(this) as UI.Dashboards.TeacherDashboard;
+                if (dashboard != null)
+                {
+                    dashboard.contentFrame.Navigate(new ReportsPage());
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error navigating to Reports page: {ex.Message}");
+            }
         }
     }
 }

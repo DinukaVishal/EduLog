@@ -1,0 +1,308 @@
+<Page x:Class="EduLog.UI.Pages.Student.MyCoursesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Background="{StaticResource DarkBackground}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <!-- Page Title -->
+         <TextBlock Text="My Courses" FontSize="28" FontWeight="Bold" 
+           Foreground="{StaticResource TextPrimary}" Margin="0,0,0,30"/>
+
+ <!-- Enrolled Courses Section -->
+            <Grid Margin="0,0,0,30">
+     <Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+         </Grid.RowDefinitions>
+
+     <!-- Section Header -->
+         <Border Grid.Row="0" Background="{StaticResource CardBackground}" 
+     CornerRadius="12,12,0,0" Padding="20,15">
+ <Grid>
+     <StackPanel Orientation="Horizontal">
+             <materialDesign:PackIcon Kind="BookEducation" Width="24" Height="24" 
+        Foreground="{StaticResource AccentOrange}" 
+      VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBlock Text="Enrolled Courses" FontSize="20" FontWeight="SemiBold" 
+      Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+ <TextBlock x:Name="txtEnrolledCount" Text="(0)" FontSize="16" 
+            Foreground="{StaticResource TextSecondary}" 
+            VerticalAlignment="Center" Margin="8,0,0,0"/>
+        </StackPanel>
+      <Button x:Name="btnRefresh" 
+   Style="{StaticResource ModernButton}"
+    Width="100" Height="35"
+HorizontalAlignment="Right"
+     Click="btnRefresh_Click">
+            <StackPanel Orientation="Horizontal">
+   <materialDesign:PackIcon Kind="Refresh" Width="18" Height="18" 
+  Margin="0,0,5,0" VerticalAlignment="Center"/>
+          <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+ </StackPanel>
+          </Button>
+      </Grid>
+        </Border>
+
+ <!-- Enrolled Courses DataGrid -->
+         <Border Grid.Row="1" Background="{StaticResource CardBackground}" 
+      CornerRadius="0,0,12,12" Padding="0,0,0,20">
+     <DataGrid x:Name="dgEnrolledCourses" 
+ AutoGenerateColumns="False" 
+            IsReadOnly="True"
+   HeadersVisibility="Column"
+          GridLinesVisibility="Horizontal"
+       RowHeight="50"
+   Margin="20,0,20,0"
+  Background="Transparent"
+           BorderThickness="0">
+         <DataGrid.Columns>
+   <DataGridTextColumn Header="Course Code" Binding="{Binding CourseCode}" Width="120"/>
+   <DataGridTextColumn Header="Course Name" Binding="{Binding CourseName}" Width="*"/>
+   <DataGridTextColumn Header="Teacher" Binding="{Binding TeacherName}" Width="250"/>
+   <DataGridTextColumn Header="Enrolled Date" Binding="{Binding EnrolledDate, StringFormat={}{0:MMM dd, yyyy}}" Width="150"/>
+              <DataGridTemplateColumn Header="Actions" Width="120">
+          <DataGridTemplateColumn.CellTemplate>
+      <DataTemplate>
+           <Button Content="Unenroll" 
+  Background="#dc3545"
+   Foreground="White"
+    BorderThickness="0"
+  Padding="12,6"
+         Cursor="Hand"
+  Click="btnUnenroll_Click"
+      Tag="{Binding CourseCode}">
+                <Button.Style>
+              <Style TargetType="Button">
+         <Setter Property="Template">
+      <Setter.Value>
+    <ControlTemplate TargetType="Button">
+           <Border Background="{TemplateBinding Background}"
+     CornerRadius="6"
+  Padding="{TemplateBinding Padding}">
+   <ContentPresenter HorizontalAlignment="Center"
+      VerticalAlignment="Center"/>
+        </Border>
+      </ControlTemplate>
+              </Setter.Value>
+  </Setter>
+            <Style.Triggers>
+ <Trigger Property="IsMouseOver" Value="True">
+  <Setter Property="Background" Value="#c82333"/>
+       </Trigger>
+     </Style.Triggers>
+       </Style>
+  </Button.Style>
+         </Button>
+              </DataTemplate>
+        </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+              </DataGrid.Columns>
+   
+           <!-- DataGrid Styles -->
+               <DataGrid.ColumnHeaderStyle>
+             <Style TargetType="DataGridColumnHeader">
+         <Setter Property="Background" Value="#2d2d30"/>
+               <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+     <Setter Property="FontWeight" Value="SemiBold"/>
+         <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Padding" Value="12,10"/>
+         <Setter Property="BorderThickness" Value="0,0,1,0"/>
+             <Setter Property="BorderBrush" Value="#3e3e42"/>
+       </Style>
+       </DataGrid.ColumnHeaderStyle>
+
+       <DataGrid.CellStyle>
+         <Style TargetType="DataGridCell">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="#3e3e42"/>
+    <Setter Property="Padding" Value="12,0"/>
+         <Setter Property="Template">
+       <Setter.Value>
+       <ControlTemplate TargetType="DataGridCell">
+            <Border Background="{TemplateBinding Background}"
+      BorderBrush="{TemplateBinding BorderBrush}"
+               BorderThickness="{TemplateBinding BorderThickness}"
+     Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center"/>
+          </Border>
+  </ControlTemplate>
+          </Setter.Value>
+      </Setter>
+    <Style.Triggers>
+         <Trigger Property="IsSelected" Value="True">
+             <Setter Property="Background" Value="#3e3e42"/>
+     </Trigger>
+           </Style.Triggers>
+   </Style>
+    </DataGrid.CellStyle>
+
+       <DataGrid.RowStyle>
+        <Style TargetType="DataGridRow">
+     <Setter Property="Background" Value="Transparent"/>
+                <Style.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+      <Setter Property="Background" Value="#2d2d30"/>
+   </Trigger>
+ <Trigger Property="IsSelected" Value="True">
+               <Setter Property="Background" Value="#3e3e42"/>
+            </Trigger>
+             </Style.Triggers>
+                    </Style>
+        </DataGrid.RowStyle>
+            </DataGrid>
+     </Border>
+     </Grid>
+
+   <!-- Available Courses Section -->
+            <Grid>
+ <Grid.RowDefinitions>
+       <RowDefinition Height="Auto"/>
+  <RowDefinition Height="Auto"/>
+           <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+       <!-- Section Header -->
+          <Border Grid.Row="0" Background="{StaticResource CardBackground}" 
+                CornerRadius="12,12,0,0" Padding="20,15">
+      <StackPanel Orientation="Horizontal">
+       <materialDesign:PackIcon Kind="BookPlusMultiple" Width="24" Height="24" 
+           Foreground="#4CAF50" 
+         VerticalAlignment="Center" Margin="0,0,10,0"/>
+     <TextBlock Text="Available Courses" FontSize="20" FontWeight="SemiBold" 
+        Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+        <TextBlock x:Name="txtAvailableCount" Text="(0)" FontSize="16" 
+      Foreground="{StaticResource TextSecondary}" 
+               VerticalAlignment="Center" Margin="8,0,0,0"/>
+                 </StackPanel>
+       </Border>
+
+            <!-- Search Box -->
+        <Border Grid.Row="1" Background="{StaticResource CardBackground}" 
+          Padding="20,15,20,0">
+     <TextBox x:Name="txtSearch" 
+  Style="{StaticResource ModernTextBox}"
+           materialDesign:HintAssist.Hint="Search courses..."
+     Height="40"
+ TextChanged="txtSearch_TextChanged">
+       <TextBox.InputBindings>
+            <KeyBinding Key="Enter" Command="{Binding SearchCommand}"/>
+          </TextBox.InputBindings>
+          </TextBox>
+   </Border>
+
+       <!-- Available Courses DataGrid -->
+     <Border Grid.Row="2" Background="{StaticResource CardBackground}" 
+  CornerRadius="0,0,12,12" Padding="0,15,0,20">
+         <DataGrid x:Name="dgAvailableCourses" 
+       AutoGenerateColumns="False" 
+         IsReadOnly="True"
+               HeadersVisibility="Column"
+    GridLinesVisibility="Horizontal"
+             RowHeight="50"
+     Margin="20,0,20,0"
+        Background="Transparent"
+        BorderThickness="0">
+   <DataGrid.Columns>
+          <DataGridTextColumn Header="Course Code" Binding="{Binding CourseCode}" Width="120"/>
+      <DataGridTextColumn Header="Course Name" Binding="{Binding CourseName}" Width="*"/>
+              <DataGridTextColumn Header="Teacher" Binding="{Binding TeacherName}" Width="200"/>
+   <DataGridTemplateColumn Header="Actions" Width="120">
+     <DataGridTemplateColumn.CellTemplate>
+     <DataTemplate>
+   <Button Content="Enroll" 
+    Background="{StaticResource AccentOrange}"
+      Foreground="#1e1e1e"
+      BorderThickness="0"
+  Padding="12,6"
+        Cursor="Hand"
+            Click="btnEnroll_Click"
+        Tag="{Binding CourseCode}">
+          <Button.Style>
+          <Style TargetType="Button">
+              <Setter Property="Template">
+       <Setter.Value>
+   <ControlTemplate TargetType="Button">
+       <Border Background="{TemplateBinding Background}"
+        CornerRadius="6"
+   Padding="{TemplateBinding Padding}">
+      <ContentPresenter HorizontalAlignment="Center"
+           VerticalAlignment="Center"/>
+    </Border>
+    </ControlTemplate>
+                </Setter.Value>
+      </Setter>
+          <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="#ffbb44"/>
+       </Trigger>
+              </Style.Triggers>
+           </Style>
+          </Button.Style>
+         </Button>
+               </DataTemplate>
+    </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+       </DataGrid.Columns>
+       
+     <!-- Same DataGrid styles as above -->
+               <DataGrid.ColumnHeaderStyle>
+          <Style TargetType="DataGridColumnHeader">
+  <Setter Property="Background" Value="#2d2d30"/>
+              <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+         <Setter Property="FontWeight" Value="SemiBold"/>
+          <Setter Property="FontSize" Value="13"/>
+       <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+      <Setter Property="BorderBrush" Value="#3e3e42"/>
+            </Style>
+         </DataGrid.ColumnHeaderStyle>
+
+   <DataGrid.CellStyle>
+            <Style TargetType="DataGridCell">
+       <Setter Property="Background" Value="Transparent"/>
+  <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+           <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        <Setter Property="BorderBrush" Value="#3e3e42"/>
+    <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Template">
+      <Setter.Value>
+     <ControlTemplate TargetType="DataGridCell">
+<Border Background="{TemplateBinding Background}"
+           BorderBrush="{TemplateBinding BorderBrush}"
+        BorderThickness="{TemplateBinding BorderThickness}"
+       Padding="{TemplateBinding Padding}">
+    <ContentPresenter VerticalAlignment="Center"/>
+             </Border>
+             </ControlTemplate>
+  </Setter.Value>
+              </Setter>
+<Style.Triggers>
+           <Trigger Property="IsSelected" Value="True">
+           <Setter Property="Background" Value="#3e3e42"/>
+        </Trigger>
+                  </Style.Triggers>
+        </Style>
+   </DataGrid.CellStyle>
+
+             <DataGrid.RowStyle>
+  <Style TargetType="DataGridRow">
+           <Setter Property="Background" Value="Transparent"/>
+   <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+       <Setter Property="Background" Value="#2d2d30"/>
+       </Trigger>
+  <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="#3e3e42"/>
+     </Trigger>
+      </Style.Triggers>
+     </Style>
+                 </DataGrid.RowStyle>
+           </DataGrid>
+ </Border>
+    </Grid>
+   </StackPanel>
+    </ScrollViewer>
+</Page>

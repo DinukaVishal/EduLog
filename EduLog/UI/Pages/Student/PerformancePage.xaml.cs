@@ -2,129 +2,65 @@ using EduLog.Controllers;
 using EduLog.Security;
 using System;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 
 namespace EduLog.UI.Pages.Student
 {
     public partial class PerformancePage : Page
     {
-        public PerformancePage()
-{
-   InitializeComponent();
-      LoadPerformanceData();
-        }
-
-  private void LoadPerformanceData()
-   {
-  try
+ public PerformancePage()
   {
-   if (SessionManager.CurrentStudentId == null) return;
-
-    int studentId = SessionManager.CurrentStudentId.Value;
-
-        // Load attendance performance
-       var attendance = StudentController.GetStudentAttendance(studentId);
-     if (attendance.Any())
-    {
-    int presentCount = attendance.Count(a => a.Status == "Present");
-     double rate = (double)presentCount / attendance.Count * 100;
-    txtAttendancePerf.Text = $"{rate:F1}%";
-        }
-
-   // Load academic performance
-        var grades = StudentController.GetStudentGrades(studentId);
-       if (grades.Any())
-         {
-      double avgPercentage = grades.Average(g => g.Percentage);
-     txtAcademicPerf.Text = $"{avgPercentage:F1}%";
-
-     // Load subject performance
-   LoadSubjectPerformance(grades);
-  }
+     InitializeComponent();
+      LoadPerformanceData();
    }
-            catch (Exception ex)
-   {
-     Console.WriteLine($"Error loading performance: {ex.Message}");
-         }
- }
 
-     private void LoadSubjectPerformance(System.Collections.Generic.List<Models.Grade> grades)
+        private void LoadPerformanceData()
         {
-   subjectPerformancePanel.Children.Clear();
+    try
+      {
+       var studentCode = SessionManager.GetUserCode();
+            if (string.IsNullOrEmpty(studentCode)) return;
 
- var subjectGroups = grades.GroupBy(g => g.Subject);
-
-  foreach (var group in subjectGroups)
-        {
-    var avgGrade = group.Average(g => g.Percentage);
-var maxGrade = group.Max(g => g.Percentage);
-var minGrade = group.Min(g => g.Percentage);
-
-var subjectPanel = new StackPanel { Margin = new Thickness(0, 0, 0, 15) };
-
-    // Subject name
-    var nameBlock = new TextBlock
-    {
-      Text = group.Key,
-   FontSize = 16,
-     FontWeight = FontWeights.SemiBold,
- Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFFFF")),
- Margin = new Thickness(0, 0, 0, 8)
-            };
-  subjectPanel.Children.Add(nameBlock);
-
-            // Stats grid
-     var statsGrid = new Grid();
-   statsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
- statsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-   statsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-       var avgBorder = CreateStatBorder("Average", $"{avgGrade:F1}%", 0);
-   var maxBorder = CreateStatBorder("Highest", $"{maxGrade:F1}%", 1);
-   var minBorder = CreateStatBorder("Lowest", $"{minGrade:F1}%", 2);
-
-   statsGrid.Children.Add(avgBorder);
-   statsGrid.Children.Add(maxBorder);
-   statsGrid.Children.Add(minBorder);
-
-    subjectPanel.Children.Add(statsGrid);
-    subjectPerformancePanel.Children.Add(subjectPanel);
+                // Load attendance data
+  var attendance = StudentController.GetStudentAttendance(studentCode);
+                if (attendance.Any())
+  {
+   int totalDays = attendance.Count;
+  int presentDays = attendance.Count(a => a.IsPresent);
+        double rate = (double)presentDays / totalDays * 100;
+          txtAttendanceRate.Text = $"{rate:F1}%";
      }
- }
 
-  private Border CreateStatBorder(string label, string value, int column)
- {
-      var border = new Border
- {
-   Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1e1e1e")),
-   CornerRadius = new CornerRadius(6),
-Padding = new Thickness(10),
-  Margin = new Thickness(column < 2 ? 0 : 0, 0, column < 2 ? 5 : 0, 0)
-   };
- Grid.SetColumn(border, column);
-
-   var stack = new StackPanel();
-     var valueBlock = new TextBlock
-   {
-   Text = value,
-        FontSize = 18,
- FontWeight = FontWeights.Bold,
- Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F9B233"))
-   };
-            var labelBlock = new TextBlock
+       // Load grades data
+        var grades = StudentController.GetStudentGrades(studentCode);
+     if (grades.Any())
     {
-Text = label,
-    FontSize = 11,
-   Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B0B0B0"))
-   };
+     var gradesWithMarks = grades.Where(g => g.Marks.HasValue);
+          if (gradesWithMarks.Any())
+        {
+    decimal avgMarks = gradesWithMarks.Average(g => g.Marks!.Value);
+     txtAvgGrade.Text = $"{avgMarks:F1}";
+         }
+      }
 
-    stack.Children.Add(valueBlock);
-   stack.Children.Add(labelBlock);
-   border.Child = stack;
+ dgGrades.ItemsSource = grades;
 
-      return border;
+         // Performance by course
+    var courseGroups = grades.GroupBy(g => g.CourseName);
+  foreach (var group in courseGroups)
+      {
+ var courseGrades = group.Where(g => g.Marks.HasValue);
+      if (courseGrades.Any())
+    {
+    decimal avg = courseGrades.Average(g => g.Marks!.Value);
+         // Could add to chart or list here
+  }
+    }
+   }
+      catch (Exception ex)
+            {
+        Console.WriteLine($"Error loading performance: {ex.Message}");
+      }
         }
     }
 }

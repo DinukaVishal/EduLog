@@ -2,45 +2,46 @@ using EduLog.Security;
 using EduLog.UI.Login;
 using System;
 using System.Windows;
-using System.Windows.Controls;
+using WpfUserControl = System.Windows.Controls.UserControl;
+using WpfMessageBox = System.Windows.MessageBox;
 
 namespace EduLog.UI.Components
 {
-    public partial class HeaderBar : UserControl
+  public partial class HeaderBar : WpfUserControl
  {
         public event EventHandler? LogoutRequested;
 
-        public HeaderBar()
+      public HeaderBar()
    {
-         InitializeComponent();
+      InitializeComponent();
      LoadUserInfo();
     }
 
-        private void LoadUserInfo()
+     private void LoadUserInfo()
     {
-  if (SessionManager.CurrentUser != null)
-        {
-         txtUsername.Text = SessionManager.CurrentUser.Username;
-      txtRole.Text = SessionManager.CurrentUser.Role;
-  }
+  if (SessionManager.IsLoggedIn)
+            {
+         txtUsername.Text = SessionManager.GetUserCode() ?? "User";  // Show code instead of username
+  txtRole.Text = SessionManager.GetRole();
+     }
         }
 
-        public void SetPageTitle(string title)
+  public void SetPageTitle(string title)
  {
-    txtPageTitle.Text = title;
-        }
+  txtPageTitle.Text = title;
+    }
 
    private void btnLogout_Click(object sender, RoutedEventArgs e)
  {
-var result = MessageBox.Show("Are you sure you want to logout?", 
+var result = WpfMessageBox.Show("Are you sure you want to logout?", 
   "Confirm Logout", 
-     MessageBoxButton.YesNo, 
+   MessageBoxButton.YesNo, 
  MessageBoxImage.Question);
 
   if (result == MessageBoxResult.Yes)
   {
    LogoutRequested?.Invoke(this, EventArgs.Empty);
-         }
+}
    }
     }
 }
