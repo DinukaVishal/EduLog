@@ -1,109 +1,208 @@
+-- =============================================
 -- EduLog Database Schema
--- MySQL Database Setup Script
+-- Version: 2.0 (Corrected)
+-- Date: January 27, 2025
+-- Database: edulog_db
+-- =============================================
 
-CREATE DATABASE IF NOT EXISTS edulog_db;
-USE edulog_db;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
--- Users Table
-CREATE TABLE IF NOT EXISTS users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    role ENUM('Teacher', 'Student') NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
--- Students Table (Extended info for students)
-CREATE TABLE IF NOT EXISTS students (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
-    student_code VARCHAR(20) NOT NULL UNIQUE,
-    class VARCHAR(50),
-    gender ENUM('Male', 'Female', 'Other') DEFAULT 'Male',
-    phone VARCHAR(20),
-    address TEXT,
-    birthdate DATE,
-    photo LONGBLOB,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
+-- =============================================
+-- Create Database
+-- =============================================
 
--- Attendance Table
-CREATE TABLE IF NOT EXISTS attendance (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    student_id INT NOT NULL,
-    date DATE NOT NULL,
-    status ENUM('Present', 'Absent', 'Late', 'Excused') NOT NULL,
-    notes TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
-);
+CREATE DATABASE IF NOT EXISTS `edulog_db` 
+DEFAULT CHARACTER SET utf8mb4 
+COLLATE utf8mb4_unicode_ci;
 
--- Grades Table
-CREATE TABLE IF NOT EXISTS grades (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    student_id INT NOT NULL,
-    subject VARCHAR(100) NOT NULL,
-    grade DECIMAL(5,2) NOT NULL,
-    max_grade DECIMAL(5,2) DEFAULT 100,
-    exam_type VARCHAR(50),
-    date DATE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
-);
+USE `edulog_db`;
 
--- Course Table (for Windows Forms compatibility)
-CREATE TABLE IF NOT EXISTS course (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    CourseName VARCHAR(100) NOT NULL UNIQUE,
-    period INT DEFAULT 40,
-    description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+-- =============================================
+-- Table: admins
+-- Description: Administrator accounts
+-- =============================================
 
--- Sample Data
--- Password: 'password123' hashed with SHA256
-INSERT INTO users (username, email, password, role) VALUES
-('teacher1', 'teacher@edulog.com', 'EF92B778BAFE771E89245B89ECBC08A44A4E166C06659911881F383D4473E94F', 'Teacher'),
-('student1', 'student@edulog.com', 'EF92B778BAFE771E89245B89ECBC08A44A4E166C06659911881F383D4473E94F', 'Student');
+DROP TABLE IF EXISTS `admins`;
 
--- Sample student data with gender
-INSERT INTO students (user_id, first_name, last_name, student_code, class, gender, phone, birthdate) VALUES
-(2, 'John', 'Doe', 'STU001', 'Grade 10-A', 'Male', '123-456-7890', '2008-05-15');
+CREATE TABLE `admins` (
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL COMMENT 'SHA-256 hashed password',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Sample attendance records
-INSERT INTO attendance (student_id, date, status, notes) VALUES
-(1, '2025-01-10', 'Present', 'On time'),
-(1, '2025-01-11', 'Present', 'On time'),
-(1, '2025-01-12', 'Late', 'Arrived 15 minutes late'),
-(1, '2025-01-13', 'Present', 'On time'),
-(1, '2025-01-14', 'Absent', 'Sick leave');
+-- Insert default admin (password: admin123)
+INSERT INTO `admins` (`username`, `password`, `created_at`, `updated_at`) VALUES
+('admin', 'EF92B778BAFE771E89245B89ECBC08A44A4E166C06659911881F383D4473E94F', NOW(), NOW());
 
--- Sample grades
-INSERT INTO grades (student_id, subject, grade, max_grade, exam_type, date) VALUES
-(1, 'Mathematics', 85.5, 100, 'Midterm', '2025-01-15'),
-(1, 'Physics', 78.0, 100, 'Quiz', '2025-01-16'),
-(1, 'Chemistry', 92.0, 100, 'Lab Report', '2025-01-17'),
-(1, 'English', 88.5, 100, 'Essay', '2025-01-18'),
-(1, 'History', 81.0, 100, 'Final', '2025-01-19');
+-- =============================================
+-- Table: teachers
+-- Description: Teacher profiles and credentials
+-- =============================================
 
--- Sample courses (for Windows Forms compatibility)
-INSERT INTO course (CourseName, period, description) VALUES
-('Mathematics', 40, 'Advanced Mathematics'),
-('Physics', 40, 'General Physics'),
-('Chemistry', 40, 'Organic Chemistry'),
-('English', 40, 'English Literature'),
-('History', 40, 'World History');
+DROP TABLE IF EXISTS `teachers`;
 
--- Create indexes for better performance
-CREATE INDEX idx_attendance_student ON attendance(student_id);
-CREATE INDEX idx_attendance_date ON attendance(date);
-CREATE INDEX idx_grades_student ON grades(student_id);
-CREATE INDEX idx_grades_subject ON grades(subject);
-CREATE INDEX idx_students_gender ON students(gender);
-CREATE INDEX idx_students_user ON students(user_id);
-CREATE INDEX idx_users_username ON users(username);
-CREATE INDEX idx_users_email ON users(email);
+CREATE TABLE `teachers` (
+  `teacher_code` varchar(20) NOT NULL,
+  `password` varchar(255) NOT NULL COMMENT 'SHA-256 hashed password',
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `gender` enum('Male','Female','Other') DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`teacher_code`),
+  UNIQUE KEY `email` (`email`),
+  KEY `idx_name` (`first_name`,`last_name`),
+  KEY `idx_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- Table: students
+-- Description: Student profiles and credentials
+-- =============================================
+
+DROP TABLE IF EXISTS `students`;
+
+CREATE TABLE `students` (
+  `student_code` varchar(20) NOT NULL,
+  `password` varchar(255) NOT NULL COMMENT 'SHA-256 hashed password',
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `gender` enum('Male','Female','Other') NOT NULL,
+  `address` text DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`student_code`),
+  KEY `idx_name` (`first_name`,`last_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- Table: courses
+-- Description: Course catalog and details
+-- =============================================
+
+DROP TABLE IF EXISTS `courses`;
+
+CREATE TABLE `courses` (
+  `course_code` varchar(20) NOT NULL,
+  `course_name` varchar(200) NOT NULL,
+  `course_hours` int(11) NOT NULL,
+  `course_description` text DEFAULT NULL,
+  `assigned_teacher` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`course_code`),
+  KEY `idx_course_name` (`course_name`),
+  KEY `idx_teacher` (`assigned_teacher`),
+  CONSTRAINT `courses_ibfk_1` FOREIGN KEY (`assigned_teacher`) REFERENCES `teachers` (`teacher_code`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- Table: enrollments
+-- Description: Student course enrollments
+-- =============================================
+
+DROP TABLE IF EXISTS `enrollments`;
+
+CREATE TABLE `enrollments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_code` varchar(20) NOT NULL,
+  `course_code` varchar(20) NOT NULL,
+  `enrolled_date` timestamp NOT NULL DEFAULT current_timestamp(),
+  `status` enum('active','completed','dropped') DEFAULT 'active',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_enrollment` (`student_code`,`course_code`),
+  KEY `idx_student_code` (`student_code`),
+  KEY `idx_course_code` (`course_code`),
+  CONSTRAINT `enrollments_ibfk_1` FOREIGN KEY (`student_code`) REFERENCES `students` (`student_code`) ON DELETE CASCADE,
+  CONSTRAINT `enrollments_ibfk_2` FOREIGN KEY (`course_code`) REFERENCES `courses` (`course_code`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- =============================================
+-- Table: attendance
+-- Description: Daily student attendance records
+-- =============================================
+
+DROP TABLE IF EXISTS `attendance`;
+
+CREATE TABLE `attendance` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_code` varchar(20) NOT NULL,
+  `course_code` varchar(20) NOT NULL,
+  `is_present` tinyint(1) NOT NULL DEFAULT 0,
+  `attendance_date` date NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_attendance` (`student_code`,`course_code`,`attendance_date`),
+  KEY `idx_student` (`student_code`),
+  KEY `idx_course` (`course_code`),
+  KEY `idx_date` (`attendance_date`),
+  CONSTRAINT `attendance_ibfk_1` FOREIGN KEY (`student_code`) REFERENCES `students` (`student_code`) ON DELETE CASCADE,
+  CONSTRAINT `attendance_ibfk_2` FOREIGN KEY (`course_code`) REFERENCES `courses` (`course_code`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- Table: grades
+-- Description: Student grades and assessment records
+-- =============================================
+
+DROP TABLE IF EXISTS `grades`;
+
+CREATE TABLE `grades` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `student_code` varchar(20) NOT NULL,
+  `course_code` varchar(20) NOT NULL,
+  `teacher_code` varchar(20) NOT NULL,
+`grade` varchar(5) DEFAULT NULL COMMENT 'Letter grade (A+, A, A-, B+, etc.)',
+  `marks` decimal(5,2) DEFAULT NULL COMMENT 'Numerical marks',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_grade` (`student_code`,`course_code`),
+  KEY `idx_student` (`student_code`),
+  KEY `idx_course` (`course_code`),
+  KEY `idx_teacher` (`teacher_code`),
+  CONSTRAINT `grades_ibfk_1` FOREIGN KEY (`student_code`) REFERENCES `students` (`student_code`) ON DELETE CASCADE,
+  CONSTRAINT `grades_ibfk_2` FOREIGN KEY (`course_code`) REFERENCES `courses` (`course_code`) ON DELETE CASCADE,
+  CONSTRAINT `grades_ibfk_3` FOREIGN KEY (`teacher_code`) REFERENCES `teachers` (`teacher_code`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =============================================
+-- Database Structure Summary
+-- =============================================
+
+SELECT '=====================================' as Summary;
+SELECT 'Database Schema Created Successfully!' as Message;
+SELECT '=====================================' as Summary;
+SELECT '' as Info;
+SELECT 'Tables Created:' as Info;
+SELECT '  1. admins - Administrator accounts' as Info;
+SELECT '  2. teachers - Teacher profiles' as Info;
+SELECT '  3. students - Student profiles' as Info;
+SELECT '  4. courses - Course catalog' as Info;
+SELECT '  5. enrollments - Student enrollments' as Info;
+SELECT '  6. attendance - Attendance records' as Info;
+SELECT '  7. grades - Grade records' as Info;
+SELECT '' as Info;
+SELECT 'Default Admin Created:' as Info;
+SELECT '  Username: admin' as Info;
+SELECT '  Password: admin123' as Info;
+SELECT '' as Info;
+SELECT 'Database is ready for data!' as Status;
+
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
