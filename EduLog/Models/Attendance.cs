@@ -2,17 +2,16 @@ using System;
 
 namespace EduLog.Models
 {
-    public class Attendance
-  {
+  public class Attendance
+ {
         public int Id { get; set; }
-    public int StudentId { get; set; }
- public DateTime Date { get; set; }
-      public string Status { get; set; } = string.Empty;
-  public string? Notes { get; set; }
-      public DateTime CreatedAt { get; set; }
+ public string StudentCode { get; set; } = string.Empty;  // FK
+        public string CourseCode { get; set; } = string.Empty;   // FK
+     public string? CourseName { get; set; }  // For display
+ public bool IsPresent { get; set; }
+        public DateTime AttendanceDate { get; set; }
+ public DateTime? CreatedAt { get; set; }
 
-    // Additional properties for display
-        public string? StudentName { get; set; }
-     public string? StudentCode { get; set; }
-  }
+    public string Status => IsPresent ? "Present" : "Absent";
+    }
 }

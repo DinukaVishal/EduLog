@@ -1,0 +1,171 @@
+<Page x:Class="EduLog.UI.Pages.Admin.AdminHomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+   Background="{StaticResource DarkBackground}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="30">
+   <!-- Welcome Header -->
+     <TextBlock Text="Admin Dashboard" FontSize="32" FontWeight="Bold"
+   Foreground="{StaticResource TextPrimary}" Margin="0,0,0,10"/>
+   <TextBlock x:Name="txtWelcome" Text="Welcome, Administrator" FontSize="18"
+Foreground="{StaticResource TextSecondary}" Margin="0,0,0,30"/>
+
+       <!-- Statistics Cards -->
+         <Grid>
+     <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="*"/>
+    <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Total Students Card -->
+     <Border Grid.Column="0" Background="{StaticResource CardBackground}"
+ CornerRadius="12" Padding="25" Margin="0,0,10,0">
+  <StackPanel>
+        <materialDesign:PackIcon Kind="AccountMultiple" Width="32" Height="32" 
+         Foreground="{StaticResource AccentColor}" Margin="0,0,0,10"/>
+          <TextBlock x:Name="txtTotalStudents" Text="0" FontSize="36" FontWeight="Bold"
+      Foreground="{StaticResource AccentColor}"/>
+         <TextBlock Text="Total Students" FontSize="14"
+      Foreground="{StaticResource TextSecondary}"/>
+</StackPanel>
+  </Border>
+
+   <!-- Total Teachers Card -->
+    <Border Grid.Column="1" Background="{StaticResource CardBackground}"
+     CornerRadius="12" Padding="25" Margin="5,0,5,0">
+     <StackPanel>
+      <materialDesign:PackIcon Kind="AccountTie" Width="32" Height="32" 
+       Foreground="#3498db" Margin="0,0,0,10"/>
+    <TextBlock x:Name="txtTotalTeachers" Text="0" FontSize="36" FontWeight="Bold"
+        Foreground="#3498db"/>
+  <TextBlock Text="Total Teachers" FontSize="14"
+Foreground="{StaticResource TextSecondary}"/>
+        </StackPanel>
+       </Border>
+
+  <!-- Total Courses Card -->
+     <Border Grid.Column="2" Background="{StaticResource CardBackground}"
+     CornerRadius="12" Padding="25" Margin="10,0,0,0">
+       <StackPanel>
+        <materialDesign:PackIcon Kind="BookOpenPageVariant" Width="32" Height="32" 
+         Foreground="#9b59b6" Margin="0,0,0,10"/>
+          <TextBlock x:Name="txtTotalCourses" Text="0" FontSize="36" FontWeight="Bold"
+    Foreground="#9b59b6"/>
+        <TextBlock Text="Total Courses" FontSize="14"
+  Foreground="{StaticResource TextSecondary}"/>
+     </StackPanel>
+     </Border>
+  </Grid>
+
+     <!-- Quick Actions -->
+  <TextBlock Text="Quick Actions" FontSize="24" FontWeight="SemiBold"
+          Foreground="{StaticResource TextPrimary}" Margin="0,40,0,20"/>
+
+   <Grid>
+     <Grid.ColumnDefinitions>
+  <ColumnDefinition Width="*"/>
+     <ColumnDefinition Width="*"/>
+     <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+     <!-- Add Student Button -->
+     <Button Grid.Column="0" Height="100" Margin="0,0,10,0"
+    Background="{StaticResource CardBackground}"
+    BorderThickness="0" Cursor="Hand"
+           Click="btnAddStudent_Click">
+      <StackPanel>
+            <materialDesign:PackIcon Kind="AccountPlus" Width="32" Height="32" 
+   Foreground="{StaticResource AccentColor}" Margin="0,0,0,10"/>
+   <TextBlock Text="Add New Student" FontSize="16" FontWeight="SemiBold"
+   Foreground="{StaticResource TextPrimary}"/>
+         </StackPanel>
+     </Button>
+
+  <!-- Add Teacher Button -->
+   <Button Grid.Column="1" Height="100" Margin="5,0,5,0"
+   Background="{StaticResource CardBackground}"
+       BorderThickness="0" Cursor="Hand"
+  Click="btnAddTeacher_Click">
+        <StackPanel>
+    <materialDesign:PackIcon Kind="AccountTieVoice" Width="32" Height="32" 
+       Foreground="#3498db" Margin="0,0,0,10"/>
+         <TextBlock Text="Add New Teacher" FontSize="16" FontWeight="SemiBold"
+     Foreground="{StaticResource TextPrimary}"/>
+       </StackPanel>
+    </Button>
+
+      <!-- Add Course Button -->
+      <Button Grid.Column="2" Height="100" Margin="10,0,0,0"
+     Background="{StaticResource CardBackground}"
+     BorderThickness="0" Cursor="Hand"
+  Click="btnAddCourse_Click">
+  <StackPanel>
+  <materialDesign:PackIcon Kind="BookPlus" Width="32" Height="32" 
+       Foreground="#9b59b6" Margin="0,0,0,10"/>
+       <TextBlock Text="Add New Course" FontSize="16" FontWeight="SemiBold"
+  Foreground="{StaticResource TextPrimary}"/>
+  </StackPanel>
+       </Button>
+    </Grid>
+
+    <!-- System Overview -->
+      <TextBlock Text="System Overview" FontSize="24" FontWeight="SemiBold"
+     Foreground="{StaticResource TextPrimary}" Margin="0,40,0,20"/>
+
+         <Border Background="{StaticResource CardBackground}"
+      CornerRadius="12" Padding="25">
+      <StackPanel>
+  <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+       <materialDesign:PackIcon Kind="ChartLine" Width="24" Height="24" 
+  Foreground="{StaticResource TextPrimary}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+   <TextBlock Text="System Statistics" FontSize="18" FontWeight="SemiBold"
+  Foreground="{StaticResource TextPrimary}"/>
+   </StackPanel>
+
+   <Grid>
+      <Grid.ColumnDefinitions>
+<ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="*"/>
+         <ColumnDefinition Width="*"/>
+   </Grid.ColumnDefinitions>
+
+     <!-- Database Status -->
+     <StackPanel Grid.Column="0">
+     <TextBlock Text="Database Status:" FontSize="14"
+ Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+      <StackPanel Orientation="Horizontal">
+            <materialDesign:PackIcon Kind="CheckCircle" Width="16" Height="16" 
+    Foreground="#2ecc71" Margin="0,0,5,0" VerticalAlignment="Center"/>
+  <TextBlock x:Name="txtDbStatus" Text="Connected" FontSize="16" FontWeight="SemiBold"
+  Foreground="#2ecc71"/>
+    </StackPanel>
+ </StackPanel>
+
+  <!-- Active Users -->
+    <StackPanel Grid.Column="1">
+     <TextBlock Text="Active Users:" FontSize="14"
+     Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+   <TextBlock x:Name="txtActiveUsers" Text="0" FontSize="16" FontWeight="SemiBold"
+         Foreground="{StaticResource TextPrimary}"/>
+       </StackPanel>
+
+   <!-- System Uptime -->
+  <StackPanel Grid.Column="2">
+     <TextBlock Text="System Uptime:" FontSize="14"
+    Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+        <StackPanel Orientation="Horizontal">
+        <materialDesign:PackIcon Kind="CheckCircle" Width="16" Height="16" 
+       Foreground="#2ecc71" Margin="0,0,5,0" VerticalAlignment="Center"/>
+  <TextBlock Text="Running" FontSize="16" FontWeight="SemiBold"
+    Foreground="#2ecc71"/>
+      </StackPanel>
+ </StackPanel>
+ </Grid>
+  </StackPanel>
+   </Border>
+    </StackPanel>
+    </ScrollViewer>
+</Page>

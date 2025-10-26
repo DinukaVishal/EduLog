@@ -1,84 +1,144 @@
 <Page x:Class="EduLog.UI.Pages.Student.MyGradesPage"
-  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
       Background="{StaticResource DarkBackground}">
-    <Grid Margin="20">
+    <Grid Margin="30">
         <Grid.RowDefinitions>
-   <RowDefinition Height="Auto"/>
      <RowDefinition Height="Auto"/>
-    <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+       <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-  <TextBlock Grid.Row="0" Text="My Grades" FontSize="24" FontWeight="Bold" 
-     Foreground="{StaticResource TextPrimary}" Margin="0,0,0,20"/>
+        <TextBlock Grid.Row="0" Text="My Grades" FontSize="28" FontWeight="Bold" 
+      Foreground="{StaticResource TextPrimary}" Margin="0,0,0,20"/>
 
         <!-- Summary Stats -->
-        <Grid Grid.Row="1" Margin="0,0,0,20">
-<Grid.ColumnDefinitions>
+<Grid Grid.Row="1" Margin="0,0,0,20">
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
      <ColumnDefinition Width="*"/>
-         <ColumnDefinition Width="*"/>
-    <ColumnDefinition Width="*"/>
+     <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-       <!-- Total Grades -->
+<!-- Total Grades -->
             <Border Grid.Column="0" Background="{StaticResource CardBackground}" 
-       CornerRadius="12" Padding="20" Margin="0,0,10,0">
-         <StackPanel>
-  <TextBlock Text="??" FontSize="28" Margin="0,0,0,10"/>
-<TextBlock x:Name="txtTotalGrades" Text="0" FontSize="28" FontWeight="Bold" 
-   Foreground="{StaticResource TextPrimary}"/>
-    <TextBlock Text="Total Grades" FontSize="13" 
-   Foreground="{StaticResource TextSecondary}"/>
-</StackPanel>
-    </Border>
+    CornerRadius="12" Padding="15" Margin="0,0,10,0">
+    <StackPanel>
+ <materialDesign:PackIcon Kind="Certificate" Width="24" Height="24" 
+          Foreground="{StaticResource AccentOrange}" Margin="0,0,0,5"/>
+      <TextBlock x:Name="txtTotalGrades" Text="0" FontSize="24" FontWeight="Bold" 
+          Foreground="{StaticResource TextPrimary}"/>
+        <TextBlock Text="Total Grades" FontSize="12" 
+     Foreground="{StaticResource TextSecondary}"/>
+          </StackPanel>
+     </Border>
 
-   <!-- Average Grade -->
-   <Border Grid.Column="1" Background="{StaticResource CardBackground}" 
-        CornerRadius="12" Padding="20" Margin="0,0,10,0">
-   <StackPanel>
-           <TextBlock Text="??" FontSize="28" Margin="0,0,0,10"/>
-   <TextBlock x:Name="txtAvgGrade" Text="0%" FontSize="28" FontWeight="Bold" 
-          Foreground="{StaticResource AccentOrange}"/>
-     <TextBlock Text="Average Grade" FontSize="13" 
+ <!-- Average Grade -->
+            <Border Grid.Column="1" Background="{StaticResource CardBackground}" 
+    CornerRadius="12" Padding="15" Margin="0,0,10,0">
+  <StackPanel>
+           <materialDesign:PackIcon Kind="ChartLine" Width="24" Height="24" 
+    Foreground="#4CAF50" Margin="0,0,0,5"/>
+      <TextBlock x:Name="txtAvgGrade" Text="0%" FontSize="24" FontWeight="Bold" 
+         Foreground="#4CAF50"/>
+   <TextBlock Text="Average" FontSize="12" 
    Foreground="{StaticResource TextSecondary}"/>
     </StackPanel>
-    </Border>
+  </Border>
 
- <!-- Highest Grade -->
-      <Border Grid.Column="2" Background="{StaticResource CardBackground}" 
-   CornerRadius="12" Padding="20">
-         <StackPanel>
-      <TextBlock Text="??" FontSize="28" Margin="0,0,0,10"/>
-    <TextBlock x:Name="txtHighestGrade" Text="0%" FontSize="28" FontWeight="Bold" 
-         Foreground="#4CAF50"/>
-   <TextBlock Text="Highest Grade" FontSize="13" 
-   Foreground="{StaticResource TextSecondary}"/>
-        </StackPanel>
-   </Border>
+        <!-- Highest Grade -->
+     <Border Grid.Column="2" Background="{StaticResource CardBackground}" 
+       CornerRadius="12" Padding="15">
+   <StackPanel>
+  <materialDesign:PackIcon Kind="TrophyVariant" Width="24" Height="24" 
+            Foreground="#FFD700" Margin="0,0,0,5"/>
+            <TextBlock x:Name="txtHighest" Text="0%" FontSize="24" FontWeight="Bold" 
+            Foreground="#FFD700"/>
+ <TextBlock Text="Highest" FontSize="12" 
+     Foreground="{StaticResource TextSecondary}"/>
+    </StackPanel>
+  </Border>
         </Grid>
 
         <!-- Grades List -->
-     <Border Grid.Row="2" Background="{StaticResource CardBackground}" 
-        CornerRadius="12" Padding="20">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-       <DataGrid x:Name="dgGrades" AutoGenerateColumns="False" 
-     Background="Transparent" BorderThickness="0"
-       RowBackground="{StaticResource CardBackground}"
-          AlternatingRowBackground="{StaticResource DarkBackground}"
+        <Border Grid.Row="2" Background="{StaticResource CardBackground}" 
+   CornerRadius="12" Padding="20">
+   <DataGrid x:Name="dgGrades" 
+      AutoGenerateColumns="False"
+            CanUserAddRows="False"
+    CanUserDeleteRows="False"
+       IsReadOnly="True"
+        SelectionMode="Single"
+     GridLinesVisibility="Vertical"
+   HeadersVisibility="Column"
+          Background="Transparent"
+           BorderThickness="0"
+     RowBackground="{StaticResource DarkBackground}"
+   AlternatingRowBackground="#252526"
      Foreground="{StaticResource TextPrimary}"
-       GridLinesVisibility="None" HeadersVisibility="Column"
-      CanUserAddRows="False" IsReadOnly="True">
-       <DataGrid.Columns>
-    <DataGridTextColumn Header="Subject" Binding="{Binding Subject}" Width="*"/>
-      <DataGridTextColumn Header="Grade" Binding="{Binding GradeValue}" Width="100"/>
-      <DataGridTextColumn Header="Max" Binding="{Binding MaxGrade}" Width="100"/>
-   <DataGridTextColumn Header="Percentage" Binding="{Binding Percentage, StringFormat=F1}" Width="120"/>
-         <DataGridTextColumn Header="Exam Type" Binding="{Binding ExamType}" Width="150"/>
-      <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat=d}" Width="120"/>
-   </DataGrid.Columns>
-   </DataGrid>
-       </ScrollViewer>
-        </Border>
+VerticalGridLinesBrush="#3e3e42"
+    FontSize="14">
+
+  <DataGrid.Columns>
+ <DataGridTextColumn Header="Course" Binding="{Binding CourseName}" Width="*"/>
+        <DataGridTextColumn Header="Marks" Binding="{Binding Marks, StringFormat=F2}" Width="120"/>
+   <DataGridTextColumn Header="Grade" Binding="{Binding GradeValue}" Width="100"/>
+      <DataGridTextColumn Header="Teacher" Binding="{Binding TeacherName}" Width="200"/>
+    </DataGrid.Columns>
+
+     <DataGrid.ColumnHeaderStyle>
+        <Style TargetType="DataGridColumnHeader">
+       <Setter Property="Background" Value="{StaticResource DarkBackground}"/>
+       <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+       <Setter Property="FontWeight" Value="SemiBold"/>
+           <Setter Property="Padding" Value="10"/>
+  <Setter Property="BorderThickness" Value="0,0,1,1"/>
+    <Setter Property="BorderBrush" Value="#3e3e42"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+ <Setter Property="Height" Value="45"/>
+    </Style>
+  </DataGrid.ColumnHeaderStyle>
+
+       <DataGrid.RowStyle>
+       <Style TargetType="DataGridRow">
+       <Setter Property="Background" Value="Transparent"/>
+<Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+ <Setter Property="Height" Value="50"/>
+       <Style.Triggers>
+ <Trigger Property="IsMouseOver" Value="True">
+      <Setter Property="Background" Value="#3e3e42"/>
+    </Trigger>
+<Trigger Property="IsSelected" Value="True">
+      <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+  <Setter Property="Foreground" Value="#1e1e1e"/>
+       </Trigger>
+    </Style.Triggers>
+      </Style>
+    </DataGrid.RowStyle>
+
+     <DataGrid.CellStyle>
+      <Style TargetType="DataGridCell">
+     <Setter Property="Padding" Value="10,5"/>
+  <Setter Property="BorderThickness" Value="0,0,1,0"/>
+  <Setter Property="BorderBrush" Value="#3e3e42"/>
+      <Setter Property="Template">
+   <Setter.Value>
+      <ControlTemplate TargetType="DataGridCell">
+          <Border Background="{TemplateBinding Background}"
+      BorderBrush="{TemplateBinding BorderBrush}"
+  BorderThickness="{TemplateBinding BorderThickness}"
+  Padding="{TemplateBinding Padding}">
+            <ContentPresenter VerticalAlignment="Center"/>
+      </Border>
+     </ControlTemplate>
+      </Setter.Value>
+      </Setter>
+          </Style>
+    </DataGrid.CellStyle>
+            </DataGrid>
+    </Border>
+
     </Grid>
 </Page>

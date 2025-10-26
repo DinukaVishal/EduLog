@@ -10,37 +10,50 @@ namespace EduLog.UI.Pages.Student
     {
         public MyAttendancePage()
         {
-     InitializeComponent();
+            InitializeComponent();
             LoadAttendance();
         }
 
-   private void LoadAttendance()
+        private void LoadAttendance()
         {
-      try
-  {
-                if (SessionManager.CurrentStudentId == null) return;
-
-                int studentId = SessionManager.CurrentStudentId.Value;
-                var attendance = StudentController.GetStudentAttendance(studentId);
-
-  dgAttendance.ItemsSource = attendance;
-
-  // Calculate statistics
-      txtTotalDays.Text = attendance.Count.ToString();
-   txtPresent.Text = attendance.Count(a => a.Status == "Present").ToString();
-              txtAbsent.Text = attendance.Count(a => a.Status == "Absent").ToString();
-
-    if (attendance.Any())
-          {
-     int presentCount = attendance.Count(a => a.Status == "Present");
-        double rate = (double)presentCount / attendance.Count * 100;
-         txtAttendanceRate.Text = $"{rate:F1}%";
-        }
-     }
-      catch (Exception ex)
+            try
             {
-     Console.WriteLine($"Error loading attendance: {ex.Message}");
-         }
+                var studentCode = SessionManager.GetUserCode();
+                if (string.IsNullOrEmpty(studentCode)) return;
+
+                var attendance = StudentController.GetStudentAttendance(studentCode);
+
+                // Group by course and calculate attendance percentage
+                var attendanceByCourse = attendance
+                    .GroupBy(a => new { a.CourseCode, a.CourseName })
+                    .Select(g => new
+                    {
+                        CourseName = g.Key.CourseName,
+                        AttendancePercentage = g.Any()
+                            ? (decimal)g.Count(a => a.IsPresent) / g.Count() * 100
+                            : 0m
+                    })
+                    .OrderBy(x => x.CourseName)
+                    .ToList();
+
+                dgAttendance.ItemsSource = attendanceByCourse;
+
+                // Calculate overall statistics
+                txtTotalDays.Text = attendance.Count.ToString();
+                txtPresent.Text = attendance.Count(a => a.IsPresent).ToString();
+                txtAbsent.Text = attendance.Count(a => !a.IsPresent).ToString();
+
+                if (attendance.Any())
+                {
+                    int presentCount = attendance.Count(a => a.IsPresent);
+                    double rate = (double)presentCount / attendance.Count * 100;
+                    txtAttendanceRate.Text = $"{rate:F1}%";
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading attendance: {ex.Message}");
+            }
         }
     }
 }

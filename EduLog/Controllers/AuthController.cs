@@ -8,84 +8,78 @@ namespace EduLog.Controllers
 {
     public class AuthController
     {
-        public static (bool success, User? user, string message) Login(string usernameOrEmail, string password, string role)
+     public static (bool success, User? user, string message) Login(string loginCode, string password, string role)
         {
     try
-        {
+     {
          using (var connection = DbConnection.GetConnection())
       {
    connection.Open();
-    string query = @"SELECT id, username, email, password, role, created_at 
-   FROM users 
-     WHERE (username = @identifier OR email = @identifier) 
-       AND role = @role";
+             string query = "";
+   string tableName = "";
+
+              // Determine which table to query based on role
+  switch (role.ToLower())
+     {
+     case "admin":
+        tableName = "admins";
+query = "SELECT username as code, password FROM admins WHERE username = @code";
+            break;
+            case "teacher":
+         tableName = "teachers";
+     query = "SELECT teacher_code as code, password, first_name, last_name, email FROM teachers WHERE teacher_code = @code";
+     break;
+     case "student":
+      tableName = "students";
+     query = "SELECT student_code as code, password, first_name, last_name FROM students WHERE student_code = @code";
+    break;
+         default:
+     return (false, null, "Invalid role!");
+}
 
       using (var cmd = new MySqlCommand(query, connection))
   {
-       cmd.Parameters.AddWithValue("@identifier", usernameOrEmail);
-     cmd.Parameters.AddWithValue("@role", role);
+       cmd.Parameters.AddWithValue("@code", loginCode);
 
        using (var reader = cmd.ExecuteReader())
    {
-       if (reader.Read())
+if (reader.Read())
         {
-         string storedHash = reader.GetString("password");
-              string inputHash = Hashing.HashPassword(password);
+string storedHash = reader.GetString("password");
+      string inputHash = Hashing.HashPassword(password);
 
-          if (storedHash.Equals(inputHash, StringComparison.OrdinalIgnoreCase))
+        if (storedHash.Equals(inputHash, StringComparison.OrdinalIgnoreCase))
          {
         var user = new User
       {
-    Id = reader.GetInt32("id"),
-    Username = reader.GetString("username"),
-               Email = reader.GetString("email"),
-         Password = storedHash,
-      Role = reader.GetString("role"),
-             CreatedAt = reader.GetDateTime("created_at")
+    Code = reader.GetString("code"),
+  Password = storedHash,
+    Role = role,
+              FirstName = role != "Admin" ? reader.GetString("first_name") : null,
+          LastName = role != "Admin" ? reader.GetString("last_name") : null,
+      Email = role == "Teacher" && !reader.IsDBNull(reader.GetOrdinal("email")) 
+        ? reader.GetString("email") : null
           };
 
     return (true, user, "Login successful!");
-      }
-         else
+    }
+    else
         {
       return (false, null, "Invalid password!");
      }
-         }
+  }
     else
           {
-   return (false, null, "User not found!");
-        }
+   return (false, null, $"{role} not found!");
+ }
+      }
+ }
       }
      }
+      catch (Exception ex)
+        {
+  return (false, null, $"Error: {ex.Message}");
       }
-       }
-         catch (Exception ex)
-            {
-      return (false, null, $"Error: {ex.Message}");
-        }
       }
-
-        public static int? GetStudentId(int userId)
- {
-     try
-       {
-                using (var connection = DbConnection.GetConnection())
-   {
-   connection.Open();
-     string query = "SELECT id FROM students WHERE user_id = @userId";
-
-     using (var cmd = new MySqlCommand(query, connection))
-      {
-        cmd.Parameters.AddWithValue("@userId", userId);
-      var result = cmd.ExecuteScalar();
-   return result != null ? Convert.ToInt32(result) : null;
-        }
-       }
-    }
-            catch
- {
-       return null;
-        }
-        }
     }
 }

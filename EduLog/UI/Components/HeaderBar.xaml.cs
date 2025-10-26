@@ -19,12 +19,12 @@ namespace EduLog.UI.Components
 
      private void LoadUserInfo()
     {
-  if (SessionManager.CurrentUser != null)
-      {
-    txtUsername.Text = SessionManager.CurrentUser.Username;
-      txtRole.Text = SessionManager.CurrentUser.Role;
-  }
+  if (SessionManager.IsLoggedIn)
+            {
+         txtUsername.Text = SessionManager.GetUserCode() ?? "User";  // Show code instead of username
+  txtRole.Text = SessionManager.GetRole();
      }
+        }
 
   public void SetPageTitle(string title)
  {

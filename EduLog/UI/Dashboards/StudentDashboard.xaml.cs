@@ -19,11 +19,12 @@ LoadHomePage();
 
         private void SetupNavigation()
         {
-   sidebar.AddNavigationButton("??", "Dashboard", "Home");
-  sidebar.AddNavigationButton("??", "My Attendance", "Attendance");
-   sidebar.AddNavigationButton("??", "My Grades", "Grades");
-  sidebar.AddNavigationButton("??", "Performance", "Performance");
-sidebar.AddNavigationButton("??", "Settings", "Settings");
+   sidebar.AddNavigationButton("Home", "Dashboard", "Home");
+  sidebar.AddNavigationButton("ClipboardText", "My Attendance", "Attendance");
+   sidebar.AddNavigationButton("FileDocument", "My Grades", "Grades");
+  sidebar.AddNavigationButton("ChartLine", "Performance", "Performance");
+            sidebar.AddNavigationButton("BookEducation", "My Courses", "Courses");
+sidebar.AddNavigationButton("Cog", "Settings", "Settings");
 
 sidebar.NavigationRequested += Sidebar_NavigationRequested;
  }
@@ -47,6 +48,10 @@ sidebar.NavigationRequested += Sidebar_NavigationRequested;
       contentFrame.Navigate(new PerformancePage());
      headerBar.SetPageTitle("Performance Overview");
         break;
+    case "Courses":
+      contentFrame.Navigate(new MyCoursesPage());
+      headerBar.SetPageTitle("My Courses");
+ break;
      case "Settings":
   contentFrame.Navigate(new StudentSettingsPage());
          headerBar.SetPageTitle("Settings");
